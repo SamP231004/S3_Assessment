@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Behavior Monitor</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="eyebrow">S3 Assessment</div>
+        <h1>Agent Behavior Monitor</h1>
+        <p>
+          A lightweight dashboard for noisy development-agent event streams. It accepts out-of-order and duplicate
+          events, computes per-session metrics, and highlights likely loops, intent drift, and failure spirals.
+        </p>
+      </section>
+
+      <section class="layout">
+        <div class="panel">
+          <div class="panel-inner">
+            <div class="row header-row">
+              <div>
+                <h2>Sessions</h2>
+                <div class="subtle">Auto-refreshes every 1.5 seconds</div>
+              </div>
+              <div class="badge" id="session-count">0 tracked</div>
+            </div>
+            <div class="session-list" id="session-list"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-inner" id="detail-panel">
+            <div class="empty">Select a session to inspect its event timeline and detector output.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app-config.js"></script>
+    <script src="/app.js" type="module"></script>
+  </body>
+  </html>

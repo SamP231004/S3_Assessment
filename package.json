@@ -1,0 +1,11 @@
+{
+  "name": "s3-assessment",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js",
+    "simulate": "node backend/agent.js"
+  }
+}

@@ -3,6 +3,7 @@ import http from "node:http";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { config } from "./config.js";
+import { buildSessions } from "./agent.js";
 
 const allowedActions = new Set(["read_file", "write_file", "run_command", "llm_call"]);
 const stopTokens = new Set([
@@ -512,6 +513,38 @@ const server = http.createServer(async (request, response) => {
         normalized_event: result.event,
         session: result.summary,
       });
+      return;
+    }
+
+    if (request.method === "POST" && url.pathname === "/api/simulate") {
+      const payload = await readJsonBody(request);
+      const scenario = payload.scenario;
+
+      if (!scenario || !["normal", "loop", "drift", "failure"].includes(scenario)) {
+        json(response, 400, { error: "Invalid scenario. Must be one of: normal, loop, drift, failure" });
+        return;
+      }
+
+      try {
+        const events = buildSessions(scenario, false); // Single session for web triggers
+        let eventsSent = 0;
+
+        // Send events synchronously to avoid overwhelming the system
+        for (const eventPayload of events) {
+          const result = ingest(eventPayload);
+          if (result.accepted) {
+            eventsSent += 1;
+          }
+        }
+
+        json(response, 200, {
+          scenario,
+          eventsSent,
+          message: `Successfully simulated ${scenario} scenario with ${eventsSent} events`
+        });
+      } catch (error) {
+        json(response, 500, { error: `Simulation failed: ${error.message}` });
+      }
       return;
     }
 

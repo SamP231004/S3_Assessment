@@ -45,6 +45,122 @@ p {
   color: #3d455a;
 }
 
+.simulation-controls {
+  margin-bottom: 32px;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 22px;
+  box-shadow: 0 24px 60px rgba(17, 24, 39, 0.08);
+}
+
+.simulation-controls h2 {
+  margin: 0 0 8px 0;
+  font-size: 1.5rem;
+  color: #111;
+}
+
+.simulation-controls .subtle {
+  margin-bottom: 20px;
+}
+
+.scenario-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.scenario-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 16px;
+  background: #ffffff;
+  color: inherit;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-align: left;
+}
+
+.scenario-btn:hover {
+  border-color: #2563eb;
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.14);
+  transform: translateY(-2px);
+}
+
+.scenario-btn:active {
+  transform: translateY(0);
+}
+
+.scenario-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.scenario-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.scenario-normal .scenario-icon {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.scenario-loop .scenario-icon {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.scenario-drift .scenario-icon {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.scenario-failure .scenario-icon {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.scenario-content {
+  flex: 1;
+}
+
+.scenario-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+
+.scenario-desc {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.simulation-status {
+  min-height: 24px;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.simulation-status.success {
+  color: #166534;
+}
+
+.simulation-status.error {
+  color: #991b1b;
+}
+
 .layout {
   display: grid;
   gap: 20px;

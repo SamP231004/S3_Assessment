@@ -158,5 +158,51 @@ async function refreshUI() {
   }
 }
 
+async function triggerSimulation(scenario) {
+  const statusEl = document.getElementById("simulation-status");
+  const button = document.querySelector(`[data-scenario="${scenario}"]`);
+
+  try {
+    button.disabled = true;
+    statusEl.textContent = `Running ${scenario} simulation...`;
+    statusEl.className = "simulation-status";
+
+    const response = await fetch(`${appConfig.apiBaseUrl}/api/simulate`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ scenario }),
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const result = await response.json();
+    statusEl.textContent = `✓ Simulation complete: ${result.eventsSent} events sent for ${scenario} scenario`;
+    statusEl.className = "simulation-status success";
+
+    // Refresh immediately to show new sessions
+    await refreshUI();
+  } catch (error) {
+    console.error("Simulation failed:", error);
+    statusEl.textContent = `✗ Simulation failed: ${error.message}`;
+    statusEl.className = "simulation-status error";
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function initSimulationControls() {
+  document.querySelectorAll(".scenario-btn").forEach((button) => {
+    button.addEventListener("click", () => {
+      const scenario = button.dataset.scenario;
+      triggerSimulation(scenario);
+    });
+  });
+}
+
+initSimulationControls();
 refreshUI();
 setInterval(refreshUI, refreshInterval);

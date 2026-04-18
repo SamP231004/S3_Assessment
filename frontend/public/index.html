@@ -17,6 +17,42 @@
         </p>
       </section>
 
+      <section class="simulation-controls">
+        <h2>Agent Simulation</h2>
+        <p class="subtle">Click a button below to simulate different agent behaviors and see how the monitor detects issues.</p>
+        <div class="scenario-buttons">
+          <button class="scenario-btn scenario-normal" data-scenario="normal">
+            <div class="scenario-icon">✓</div>
+            <div class="scenario-content">
+              <div class="scenario-title">Normal</div>
+              <div class="scenario-desc">Logical progression of steps</div>
+            </div>
+          </button>
+          <button class="scenario-btn scenario-loop" data-scenario="loop">
+            <div class="scenario-icon">⟲</div>
+            <div class="scenario-content">
+              <div class="scenario-title">Loop</div>
+              <div class="scenario-desc">Repeated actions with variations</div>
+            </div>
+          </button>
+          <button class="scenario-btn scenario-drift" data-scenario="drift">
+            <div class="scenario-icon">↗</div>
+            <div class="scenario-content">
+              <div class="scenario-title">Drift</div>
+              <div class="scenario-desc">Change in intent mid-session</div>
+            </div>
+          </button>
+          <button class="scenario-btn scenario-failure" data-scenario="failure">
+            <div class="scenario-icon">✗</div>
+            <div class="scenario-content">
+              <div class="scenario-title">Failure</div>
+              <div class="scenario-desc">Repeated failures & retries</div>
+            </div>
+          </button>
+        </div>
+        <div class="simulation-status" id="simulation-status"></div>
+      </section>
+
       <section class="layout">
         <div class="panel">
           <div class="panel-inner">

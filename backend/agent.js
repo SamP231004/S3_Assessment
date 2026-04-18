@@ -215,6 +215,8 @@ function sleep(ms) {
   });
 }
 
+export { buildSessions };
+
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   const events = buildSessions(options.scenario, options.multiSession);

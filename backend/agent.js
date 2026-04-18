@@ -229,4 +229,7 @@ async function main() {
   }
 }
 
-main();
+// Only run main() when this file is executed directly, not when imported
+if (import.meta.url === `file://${process.argv[1]}`) {
+  main();
+}

@@ -435,19 +435,34 @@ function sessionDetails(sessionId) {
 }
 
 function json(response, statusCode, body) {
-  response.writeHead(statusCode, { "Content-Type": "application/json; charset=utf-8" });
+  response.writeHead(statusCode, {
+    "Content-Type": "application/json; charset=utf-8",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type"
+  });
   response.end(JSON.stringify(body));
 }
 
 function notFound(response) {
-  response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+  response.writeHead(404, {
+    "Content-Type": "text/plain; charset=utf-8",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type"
+  });
   response.end("Not found");
 }
 
 async function staticFile(response, fileName, contentType) {
   const filePath = path.join(config.frontendDir, fileName);
   const body = await readFile(filePath);
-  response.writeHead(200, { "Content-Type": contentType });
+  response.writeHead(200, {
+    "Content-Type": contentType,
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type"
+  });
   response.end(body);
 }
 
@@ -477,6 +492,17 @@ function readJsonBody(request) {
 const server = http.createServer(async (request, response) => {
   const url = new URL(request.url, `http://${request.headers.host}`);
 
+  // Handle preflight requests
+  if (request.method === 'OPTIONS') {
+    response.writeHead(200, {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type"
+    });
+    response.end();
+    return;
+  }
+
   try {
     if (request.method === "GET" && url.pathname === "/") {
       await staticFile(response, "index.html", "text/html; charset=utf-8");
@@ -494,7 +520,12 @@ const server = http.createServer(async (request, response) => {
     }
 
     if (request.method === "GET" && url.pathname === "/app-config.js") {
-      response.writeHead(200, { "Content-Type": "application/javascript; charset=utf-8" });
+      response.writeHead(200, {
+        "Content-Type": "application/javascript; charset=utf-8",
+        "Access-Control-Allow-Origin": "*",
+        "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+        "Access-Control-Allow-Headers": "Content-Type"
+      });
       response.end(
         `window.APP_CONFIG = ${JSON.stringify({
           apiBaseUrl: config.apiBaseUrl,

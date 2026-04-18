@@ -60,7 +60,7 @@ Or simply use the **dashboard buttons** 🖱️ to trigger simulations.
 4. Open:
 
 ```
-http://localhost:3000
+http://localhost:10000
 ```
 
 ---
@@ -207,11 +207,53 @@ Based on:
 
 ---
 
-## 🧩 Notes
+## 🚀 Deployment
 
-* Partial payloads are normalized (not rejected)
-* Missing status → `unknown`
-* Events sorted by timestamp + ingestion order
+This system is designed for easy deployment since it has no external dependencies beyond Node.js:
+
+### Local Deployment
+
+1. Ensure Node.js 18+ is installed
+2. Clone/download the project
+3. Run `npm install`
+4. Copy `.env.example` to `.env` and adjust settings if needed
+5. Run `npm start`
+6. Access at `http://localhost:3000`
+
+### Cloud Deployment Options
+
+#### Render (Recommended)
+
+1. Connect your GitHub repo to Render
+2. Create a new **Web Service**
+3. Set **Build Command**: `npm install`
+4. Set **Start Command**: `npm start`
+5. Add environment variables:
+   - `API_BASE_URL`: Your Render service URL (e.g., `https://your-app.onrender.com`)
+   - `PORT`: Leave as provided by Render (usually 10000)
+   - `HOST`: `0.0.0.0`
+6. **Deploy!**
+
+#### Railway, Fly.io, or Heroku
+
+1. Connect your GitHub repo
+2. Set build command: `npm install`
+3. Set start command: `npm start`
+4. Set environment variables:
+   - `API_BASE_URL`: Your deployed domain
+   - `PORT`: As provided by the platform
+   - `HOST`: `0.0.0.0`
+5. Deploy!
+
+### Environment Variables for Production
+
+- `PORT`: Provided by hosting platform
+- `HOST`: `0.0.0.0` for proper binding
+- `API_BASE_URL`: Your deployed domain URL
+- `DASHBOARD_REFRESH_MS`: Keep at 1500ms
+- `MAX_BODY_BYTES`: Keep at 1MB
+
+The system uses in-memory storage, so it's stateless and horizontally scalable. For production with persistent data, add a database layer.
 
 ---
 

@@ -49,10 +49,10 @@ function asNumber(value, fallback) {
 
 export const config = {
   projectRoot,
-  host: process.env.HOST || "localhost",
-  port: asNumber(process.env.PORT, 3000),
+  host: process.env.HOST || "0.0.0.0", // Use 0.0.0.0 for cloud deployment
+  port: asNumber(process.env.PORT, 3000), // Render provides PORT env var
   frontendDir: path.resolve(projectRoot, process.env.FRONTEND_DIR || "frontend/public"),
-  apiBaseUrl: process.env.API_BASE_URL || "http://localhost:3000",
+  apiBaseUrl: process.env.API_BASE_URL || process.env.RENDER_EXTERNAL_URL || `http://localhost:${asNumber(process.env.PORT, 3000)}`,
   dashboardRefreshMs: asNumber(process.env.DASHBOARD_REFRESH_MS, 1500),
   agentDelayMs: asNumber(process.env.AGENT_DELAY_MS, 120),
   maxBodyBytes: asNumber(process.env.MAX_BODY_BYTES, 1_000_000),
